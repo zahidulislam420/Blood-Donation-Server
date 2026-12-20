@@ -1,5 +1,6 @@
 import express, { ErrorRequestHandler } from "express";
 import cors from "cors";
+import { connectToDatabase } from "./config/database";
 
 const app = express();
 
@@ -8,6 +9,29 @@ app.use(express.json());
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
+});
+
+app.get("/health/db", async (_req, res) => {
+  try {
+    const database = await connectToDatabase();
+    await database.command({ ping: 1 });
+    res.json({ status: "ok", database: database.databaseName });
+  } catch (error: unknown) {
+    const errorMessage =
+      error instanceof Error ? error.message : "Database connection failed";
+    const mongoUri = process.env.MONGODB_URI;
+    const password = mongoUri?.match(/:\/\/[^:/@]*:([^@]*)@/)?.[1];
+    const secrets = [mongoUri, password].filter(
+      (secret): secret is string => Boolean(secret),
+    );
+    const message = secrets.reduce(
+      (safeMessage, secret) => safeMessage.split(secret).join("[redacted]"),
+      errorMessage,
+    );
+
+    console.error("Database health check failed:", message);
+    res.status(500).json({ status: "error", message });
+  }
 });
 
 app.use((_req, res) => {
