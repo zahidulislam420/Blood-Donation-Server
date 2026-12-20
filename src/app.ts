@@ -1,11 +1,13 @@
 import express, { ErrorRequestHandler } from "express";
 import cors from "cors";
 import { connectToDatabase } from "./config/database";
+import usersRouter from "./modules/users/users.routes";
 
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
+app.use("/api/users", usersRouter);
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
