@@ -31,3 +31,19 @@
 | GET | `/api/stats` | Admin / volunteer | Retrieve the statistics summary. |
 | GET | `/api/stats/chart` | Admin / volunteer | Retrieve request chart data for the requested range. |
 | GET | `/api/donors/search` | Public | Search active donors by blood group, district, and/or upazila. |
+| POST | `/api/funding/checkout` | Logged in (account must be active) | Start an SSLCommerz donation payment. |
+| POST | `/api/funding/success` | Public | Validate a completed SSLCommerz payment and record successful funding. |
+| POST | `/api/funding/fail` | Public | Mark a pending payment as failed. |
+| POST | `/api/funding/cancel` | Public | Mark a pending payment as canceled. |
+| GET | `/api/funding` | Logged in | List successful funding records with pagination. |
+
+## Environment Variables
+
+- `PORT`
+- `MONGODB_URI`
+- `DB_NAME`
+- `CLIENT_URL`
+- `SERVER_URL`
+- `SSLCOMMERZ_STORE_ID`
+- `SSLCOMMERZ_STORE_PASSWORD`
+- `SSLCOMMERZ_IS_LIVE`
