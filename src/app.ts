@@ -5,15 +5,18 @@ import usersRouter from "./modules/users/users.routes";
 import donationRequestsRouter from "./modules/donationRequests/donationRequests.routes";
 import statsRouter from "./modules/stats/stats.routes";
 import donorsRouter from "./modules/donors/donors.routes";
+import fundingRouter from "./modules/funding/funding.routes";
 
 const app = express();
 
 app.use(cors({ origin: process.env.CLIENT_URL }));
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use("/api/users", usersRouter);
 app.use("/api/donation-requests", donationRequestsRouter);
 app.use("/api/stats", statsRouter);
 app.use("/api/donors", donorsRouter);
+app.use("/api/funding", fundingRouter);
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
