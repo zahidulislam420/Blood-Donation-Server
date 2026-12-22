@@ -7,12 +7,24 @@ import statsRouter from "./modules/stats/stats.routes";
 import donorsRouter from "./modules/donors/donors.routes";
 import fundingRouter from "./modules/funding/funding.routes";
 import chatRouter from "./modules/chat/chat.routes";
+import { getClientUrls } from "./utils/clientUrls";
 
 const app = express();
+const clientOrigins = getClientUrls();
 
-app.use(cors({ origin: process.env.CLIENT_URL }));
+app.set("trust proxy", 1);
+app.use(
+  cors({
+    origin: clientOrigins,
+    methods: ["GET", "POST", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  }),
+);
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.get("/", (_req, res) => {
+  res.json({ message: "LifeDrop API is running" });
+});
 app.use("/api/users", usersRouter);
 app.use("/api/donation-requests", donationRequestsRouter);
 app.use("/api/stats", statsRouter);
@@ -43,7 +55,13 @@ app.get("/health/db", async (_req, res) => {
     );
 
     console.error("Database health check failed:", message);
-    res.status(500).json({ status: "error", message });
+    res.status(500).json({
+      status: "error",
+      message:
+        process.env.NODE_ENV === "production"
+          ? "Database connection failed"
+          : message,
+    });
   }
 });
 
@@ -52,7 +70,12 @@ app.use((_req, res) => {
 });
 
 const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
-  const message = error instanceof Error ? error.message : "Internal server error";
+  const message =
+    process.env.NODE_ENV === "production"
+      ? "Internal server error"
+      : error instanceof Error
+        ? error.message
+        : "Internal server error";
   res.status(500).json({ message });
 };
 
