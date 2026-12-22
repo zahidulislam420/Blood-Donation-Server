@@ -14,6 +14,7 @@
 | --- | --- | --- | --- |
 | GET | `/health` | Public | Check that the server is running. |
 | GET | `/health/db` | Public | Check the server's database connection. |
+| POST | `/api/chat` | Public (20 requests/minute per IP) | Request: `{"messages":[{"role":"user","content":"..."}]}`; messages must be non-empty, roles are `user` or `assistant`, each content is a non-empty string of at most 500 characters, and the last role must be `user`. Keeps the last 10 messages. Response: `{"reply":"..."}`. |
 | GET | `/api/users/me` | Logged in | Retrieve the current user's profile. |
 | PATCH | `/api/users/me` | Logged in | Update the current user's profile (account must be active). |
 | GET | `/api/users` | Admin | List users with pagination and optional status filtering. |
@@ -49,4 +50,4 @@
 - `SSLCOMMERZ_IS_LIVE`
 - `GEMINI_API_KEY`
 - `GEMINI_MODEL`
-- `GEMINI_FALLBACK_MODEL` (optional fallback model)
+- `GEMINI_FALLBACK_MODEL`
