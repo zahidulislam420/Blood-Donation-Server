@@ -223,12 +223,26 @@ export async function getRequest(req: Request, res: Response): Promise<void> {
     res.status(404).json({ message: "Donation request not found" });
     return;
   }
+  if (
+    request.requesterEmail !== req.user!.email &&
+    req.user!.role !== "admin" &&
+    req.user!.role !== "volunteer"
+  ) {
+    res.status(403).json({
+      message: "Only the requester, an admin, or a volunteer can view this request",
+    });
+    return;
+  }
   res.json(request);
 }
 
 export async function patchRequest(req: Request, res: Response): Promise<void> {
   const id = validateId(req, res);
   if (!id) return;
+  if (req.user!.role === "volunteer") {
+    res.status(403).json({ message: "Volunteers can only change request status" });
+    return;
+  }
   if (!isRecord(req.body)) {
     res.status(400).json({ message: "Request body must be an object" });
     return;

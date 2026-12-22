@@ -15,6 +15,6 @@ fundingRouter.post("/checkout", verifyJWT, requireActive, checkout);
 fundingRouter.post("/success", paymentSuccess);
 fundingRouter.post("/fail", paymentFail);
 fundingRouter.post("/cancel", paymentCancel);
-fundingRouter.get("/", verifyJWT, getFunding);
+fundingRouter.get("/", verifyJWT, requireActive, getFunding);
 
 export default fundingRouter;

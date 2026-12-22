@@ -18,10 +18,21 @@ const donationRequestsRouter = Router();
 
 donationRequestsRouter.post("/", verifyJWT, requireActive, createRequest);
 donationRequestsRouter.get("/public", getPublicRequests);
-donationRequestsRouter.get("/mine", verifyJWT, getMyRequests);
-donationRequestsRouter.get("/", verifyJWT, verifyRole("admin", "volunteer"), getRequests);
-donationRequestsRouter.get("/:id", verifyJWT, getRequest);
-donationRequestsRouter.patch("/:id/status", verifyJWT, patchRequestStatus);
+donationRequestsRouter.get("/mine", verifyJWT, requireActive, getMyRequests);
+donationRequestsRouter.get(
+  "/",
+  verifyJWT,
+  requireActive,
+  verifyRole("admin", "volunteer"),
+  getRequests,
+);
+donationRequestsRouter.get("/:id", verifyJWT, requireActive, getRequest);
+donationRequestsRouter.patch(
+  "/:id/status",
+  verifyJWT,
+  requireActive,
+  patchRequestStatus,
+);
 donationRequestsRouter.patch("/:id", verifyJWT, requireActive, patchRequest);
 donationRequestsRouter.delete("/:id", verifyJWT, requireActive, removeRequest);
 donationRequestsRouter.post("/:id/donate", verifyJWT, requireActive, donate);

@@ -10,6 +10,7 @@ import {
   PaymentStatus,
   validatePayment,
 } from "./funding.service";
+import { getClientUrls } from "../../utils/clientUrls";
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -23,7 +24,7 @@ function parsePageValue(value: unknown, fallback: number): number | null {
 }
 
 function getClientUrl(): string {
-  const clientUrl = process.env.CLIENT_URL;
+  const clientUrl = getClientUrls()[0];
   if (!clientUrl) throw new Error("CLIENT_URL is not configured");
   return clientUrl.replace(/\/+$/, "");
 }
