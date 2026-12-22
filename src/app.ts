@@ -6,6 +6,7 @@ import donationRequestsRouter from "./modules/donationRequests/donationRequests.
 import statsRouter from "./modules/stats/stats.routes";
 import donorsRouter from "./modules/donors/donors.routes";
 import fundingRouter from "./modules/funding/funding.routes";
+import chatRouter from "./modules/chat/chat.routes";
 
 const app = express();
 
@@ -17,6 +18,7 @@ app.use("/api/donation-requests", donationRequestsRouter);
 app.use("/api/stats", statsRouter);
 app.use("/api/donors", donorsRouter);
 app.use("/api/funding", fundingRouter);
+app.use("/api/chat", chatRouter);
 
 app.get("/health", (_req, res) => {
   res.json({ status: "ok" });
