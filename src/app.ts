@@ -1,3 +1,4 @@
+import "./types/express";
 import express, { ErrorRequestHandler } from "express";
 import cors from "cors";
 import { connectToDatabase } from "./config/database";

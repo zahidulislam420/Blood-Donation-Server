@@ -1,3 +1,4 @@
+import "../types/express";
 import { NextFunction, Request, Response } from "express";
 import { ObjectId } from "mongodb";
 import { connectToDatabase } from "../config/database";
